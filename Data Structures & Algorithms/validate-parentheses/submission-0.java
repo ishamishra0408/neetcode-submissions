@@ -1,0 +1,23 @@
+class Solution {
+    public boolean isValid(String s) {
+        Stack<Character> stack = new Stack<>();
+        HashMap<Character, Character> map= new HashMap<>();
+        map.put(')', '(');
+        map.put('}', '{');
+        map.put(']', '[');
+        for( char ch: s.toCharArray()){
+            if(map.containsKey(ch)){
+                if(!stack.isEmpty() && map.get(ch)==stack.peek()){
+                    stack.pop();
+                }
+                else{
+                    return false;
+                }
+            }
+            else{
+                stack.push(ch);
+            }
+        }
+        return stack.isEmpty();
+    }
+}
